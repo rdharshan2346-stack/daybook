@@ -371,7 +371,11 @@ function load(rows, source) {
 const showSample = () => load(sampleRows(), 'Showing a made-up chai and snacks stall. Open your own file to see yours.');
 
 $('file').addEventListener('change', (e) => { openFile(e.target.files[0]); e.target.value = ''; });
-$('sample').addEventListener('click', () => { notice(''); showSample(); });
+$('sample').addEventListener('click', () => {
+  notice('');
+  showSample();
+  document.querySelector('.filters').scrollIntoView({ behavior: 'smooth' });
+});
 $('template').addEventListener('click', (e) => {
   e.preventDefault();
   download('daybook-template.csv', [
